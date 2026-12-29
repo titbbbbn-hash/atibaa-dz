@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="google" content="notranslate">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#006233">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>أطباء الجزائر</title>
+<meta name="claude:search" content="أطباء الجزائر: دليل عربي للبحث عن طبيب حسب التخصص والولاية عبر خرائط Google، مع دفتر شخصي لحفظ الأطباء والمواعيد وأرقام الاستعجالات.">
+<link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#eef6f2;--card:#fff;--ink:#12332a;--mute:#567068;--line:#c9dcd3;--green:#006233;--red:#d21034;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0b1f19;--card:#143029;--ink:#e8f4ee;--mute:#99b5aa;--line:#2a4b40;--green:#0b7a46}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0b1f19;--card:#143029;--ink:#e8f4ee;--mute:#99b5aa;--line:#2a4b40;--green:#0b7a46}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Tajawal,Tahoma,sans-serif}
+main{max-width:520px;margin:auto;padding:16px}
+h1,h2{font-family:Lalezar,Tajawal,sans-serif;font-weight:400;margin:8px 0}
+h1{font-size:34px}
+.sos{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.sos a{background:var(--red);color:#fff;border-radius:12px;text-align:center;text-decoration:none;padding:6px;box-shadow:0 4px 0 #8c0a23}
+.sos b{display:block;font-size:22px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;perspective:700px;margin:12px 0}
+button,input,select,.map{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px;min-width:0;width:100%}
+button{cursor:pointer;font-weight:700;box-shadow:0 5px 0 var(--line)}
+.sp{transform:rotateX(14deg);transition:transform .3s;font-size:14px}
+.sp i{display:block;font-style:normal;font-size:28px}
+.sp[aria-pressed=true]{background:var(--green);color:#fff;transform:rotateX(0) translateZ(30px);box-shadow:0 9px 0 #00000040}
+.map,.go{display:block;background:var(--green);color:#fff;text-align:center;text-decoration:none;font-weight:700}
+form{display:grid;gap:8px}
+.row{background:var(--card);border-radius:12px;padding:10px 14px;margin:12px 0;box-shadow:0 5px 0 var(--line);animation:flip .45s}
+.row a{color:var(--ink);font-weight:700;margin-inline-end:14px}
+.row button{width:auto;padding:0 10px;box-shadow:none}
+small{color:var(--mute);display:block}
+.row img{width:100%;height:160px;object-fit:cover;border-radius:10px;display:block;margin-bottom:8px}
+.quick{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.quick a{background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:0 5px 0 var(--line);color:var(--ink);text-decoration:none;text-align:center;padding:8px;font-weight:700}
+@keyframes flip{from{transform:perspective(600px) rotateY(70deg);opacity:0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<h1>أطباء الجزائر 🇩🇿</h1>
+<div class="sos">
+<a href="tel:1021">الحماية المدنية<b>1021</b></a>
+<a href="tel:1548">الشرطة<b>1548</b></a>
+<a href="tel:1055">الدرك<b>1055</b></a>
+</div>
+<small>حالة خطيرة (ضيق تنفس، وجع في الصدر، إغماء، نزيف قوي)؟ عيّط للحماية المدنية 1021 أو 14 فيسع، ما تستناش موعد.</small>
+<h2>على أي طبيب تحوّس؟</h2>
+<div class="grid" id="grid"></div>
+<select id="w" aria-label="الولاية"></select>
+<p><a class="map" id="map" target="_blank" rel="noopener"></a></p>
+<div class="quick"><a id="near" target="_blank" rel="noopener">📍 طبيب قريب مني</a><a id="hosp" target="_blank" rel="noopener">🏥 المستشفيات</a><a id="phar" target="_blank" rel="noopener">💊 الصيدليات</a></div>
+<h2>الأطباء نتاعي</h2>
+<form id="f">
+<input name="n" required placeholder="اسم الطبيب" aria-label="اسم الطبيب">
+<input name="t" type="tel" placeholder="رقم الهاتف" aria-label="رقم الهاتف">
+<input name="a" placeholder="العنوان" aria-label="العنوان">
+<label>الموعد الجاي (اختياري)<input name="d" type="datetime-local"></label>
+<label>صورة المحل أو العيادة (اختياري)<input name="p" type="file" accept="image/*"></label>
+<button class="go">احفظ الطبيب</button>
+</form>
+<small>يتحفظ بالتخصص والولاية لي اخترتهم لفوق، وغير في جهازك.</small>
+<p id="msg" role="status"></p>
+<input id="q" type="search" placeholder="ابحث بالاسم أو التخصص أو الولاية أو العنوان" aria-label="ابحث في أطبائي">
+<p><button id="fav" aria-pressed="false">☆ المفضلين فقط</button></p>
+<div id="list"></div>
+</main>
+<script>
+const $=id=>document.getElementById(id),KEY='atibaa-dz';
+const sp=[['🩺','طب عام'],['❤️','قلب'],['👶','أطفال'],['🤰','نساء وتوليد'],['🦷','أسنان'],['👁️','عيون'],['🦴','عظام'],['🧴','جلد'],['👂','أنف وأذن وحنجرة'],['🧠','أعصاب'],['🍽️','جهاز هضمي'],['💬','نفسي']];
+const wl='أدرار،الشلف،الأغواط،أم البواقي،باتنة،بجاية،بسكرة،بشار،البليدة،البويرة،تمنراست،تبسة،تلمسان،تيارت،تيزي وزو،الجزائر،الجلفة،جيجل،سطيف،سعيدة،سكيكدة،سيدي بلعباس،عنابة،قالمة،قسنطينة،المدية،مستغانم،المسيلة،معسكر،ورقلة،وهران،البيض،إليزي،برج بوعريريج،بومرداس،الطارف،تندوف،تيسمسيلت،الوادي،خنشلة،سوق أهراس،تيبازة،ميلة،عين الدفلى،النعامة،عين تموشنت،غرداية،غليزان،تيميمون،برج باجي مختار،أولاد جلال،بني عباس،عين صالح،عين قزام،تقرت،جانت،المغير،المنيعة،أفلو،بريكة،قصر الشلالة،مسعد،عين وسارة،بوسعادة،الأبيض سيدي الشيخ،القنطرة،بئر العاتر،قصر البخاري،العريشة'.split('،');
+let cur=0,docs=[],armed=null;
+try{docs=JSON.parse(localStorage.getItem(KEY))||[]}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(docs))}catch(e){$('msg').textContent='تعذّر الحفظ في هذا المتصفح.'}};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+$('w').innerHTML=wl.map(w=>`<option>${w}</option>`).join('');$('w').value='الجزائر';
+const gmap=q=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q);
+function draw(){
+$('grid').innerHTML=sp.map((s,i)=>`<button class="sp" data-i="${i}" aria-pressed="${i===cur}"><i>${s[0]}</i>${s[1]}</button>`).join('');
+const name=sp[cur][1],w=$('w').value;
+$('map').textContent=`شوف أطباء ${name} في ${w} على الخريطة`;
+$('map').href=gmap(`طبيب ${name} ${w} الجزائر`);
+$('near').href=gmap(`طبيب ${name} بالقرب مني`);$('hosp').href=gmap(`مستشفى ${w} الجزائر`);$('phar').href=gmap(`صيدلية ${w} الجزائر`);
+const q=$('q').value.trim(),only=$('fav').getAttribute('aria-pressed')==='true';
+$('list').innerHTML=docs.map((x,i)=>(only&&!x.f)||!`${x.n} ${x.s} ${x.w} ${x.a}`.includes(q)?'':`<div class="row">${x.img?`<img src="${esc(x.img)}" alt="محل ${esc(x.n)}">`:''}<button data-fav="${i}" aria-label="مفضل">${x.f?'★':'☆'}</button> <label style="float:left;font-size:13px">📷 بدّل الصورة<input type="file" accept="image/*" data-img="${i}" hidden></label><b>${esc(x.n)}</b><small>${esc(x.s)}، ${esc(x.w)}${x.a?'، '+esc(x.a):''}</small>${x.d?`<small>الموعد: <bdi>${esc(x.d.replace('T',' '))}</bdi></small>`:''}${x.t?`<a href="tel:${esc(x.t.replace(/[^\d+]/g,''))}">عيّط <bdi>${esc(x.t)}</bdi></a>`:''}${x.a?`<a target="_blank" rel="noopener" href="${gmap(x.a+' '+x.w)}">الطريق</a>`:''}<button data-del="${i}">${armed===i?'أكّد المسح':'امسح'}</button></div>`).join('')||`<p>${docs.length?'ما لقينا حتى طبيب بهذا البحث.':'مازال ما حفظت حتى طبيب.'}</p>`}
+const shrink=f=>new Promise(res=>{if(!f||!f.size)return res('');const im=new Image(),u=URL.createObjectURL(f);im.onload=()=>{const k=Math.min(1,640/im.width),c=document.createElement('canvas');c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);res(c.toDataURL('image/jpeg',.7))};im.onerror=()=>{$('msg').textContent='تعذّرت قراءة الصورة.';res('')};im.src=u});
+$('q').oninput=draw;
+$('fav').onclick=e=>{const on=e.target.getAttribute('aria-pressed')!=='true';e.target.setAttribute('aria-pressed',on);e.target.textContent=on?'★ رجّع الكل':'☆ المفضلين فقط';draw()};
+$('list').onchange=async e=>{const i=e.target.dataset.img;if(i===undefined)return;const img=await shrink(e.target.files[0]);if(img){docs[i].img=img;save();draw()}};
+$('grid').onclick=e=>{const b=e.target.closest('button');if(b){cur=+b.dataset.i;draw()}};
+$('w').onchange=draw;
+$('f').onsubmit=async e=>{e.preventDefault();const form=e.target,x=Object.fromEntries(new FormData(form));if(!x.n.trim())return;x.s=sp[cur][1];x.w=$('w').value;x.img=await shrink(x.p);delete x.p;docs.unshift(x);armed=null;$('msg').textContent='تحفظ.';save();form.reset();draw()};
+$('list').onclick=e=>{const s=e.target.dataset.fav;if(s!==undefined){docs[s].f=!docs[s].f;save();draw();return}const k=e.target.dataset.del;if(k===undefined)return;if(armed!==+k)armed=+k;else{docs.splice(k,1);armed=null;save()}draw()};
+draw();
+</script>
+<script>if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js')</script>
+</body>
+</html>
